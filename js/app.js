@@ -440,6 +440,7 @@ function showResult() {
   const c = CATS.find(x => x.k === q.k) || CATS[0], victim = pname(other(q.from));
   const tag = $('#wtag'); tag.textContent = `${c.type} · ${c.lvl} · untuk ${victim}`; tag.style.background = c.col;
   $('#wtext').textContent = fillName(q.text, victim);
+  $('#wnote').hidden = !(/(kirim|rekam|direkam)/i.test(q.text) && /foto|video|selfie|rekam/i.test(q.text));
   $('#wres').hidden = false;
 }
 function spinTo(theta, dur) {
