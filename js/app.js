@@ -441,6 +441,7 @@ function showResult() {
   const tag = $('#wtag'); tag.textContent = `${c.type} · ${c.lvl} · untuk ${victim}`; tag.style.background = c.col;
   $('#wtext').textContent = fillName(q.text, victim);
   $('#wnote').hidden = !(/(kirim|rekam|direkam)/i.test(q.text) && /foto|video|selfie|rekam/i.test(q.text));
+  $('#wfresh').hidden = /galeri/i.test(q.text);
   $('#wres').hidden = false;
 }
 function spinTo(theta, dur) {
