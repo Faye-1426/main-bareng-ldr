@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Main Bareng LDR</title>
+<meta name="description" content="Bingo & Mega TicTacToe untuk pasangan LDR, plus wheel Truth or Dare. Buat room, ajak pasangan join pakai kode.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<main id="home" class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Main Bareng LDR</h1>
+      <p class="lead">Bingo dan Mega TicTacToe untuk kalian berdua, tersambung lewat room. Yang menang memutar wheel Truth or Dare untuk pasangannya.</p>
+      <p class="badge" id="localBadge" hidden>Mode uji lokal: Firebase belum diatur, jadi room hanya tersambung antar-tab di browser ini. Lihat README.</p>
+    </div>
+    <div class="box homebox">
+      <label>Namamu<input id="nameIn" maxlength="20" placeholder="Misal: Dinda" autocomplete="off"></label>
+      <div class="split">
+        <div>
+          <h3>Buat room</h3>
+          <p class="muted">Kamu jadi host dan memilih game.</p>
+          <button class="btn main" id="createBtn">Buat room</button>
+        </div>
+        <div>
+          <h3>Gabung room</h3>
+          <p class="muted">Masukkan kode dari pasanganmu.</p>
+          <div class="row"><input id="codeIn" maxlength="5" placeholder="KODE" autocomplete="off" autocapitalize="characters"><button class="btn main" id="joinBtn">Gabung</button></div>
+        </div>
+      </div>
+      <p class="err" id="homeErr" role="alert"></p>
+    </div>
+  </div>
+</main>
+
+<!-- ============ ROOM ============ -->
+<div id="roomv" hidden>
+  <header class="band roombar">
+    <div class="wrap rb">
+      <div class="rcode">
+        <span class="muted">Kode room</span>
+        <strong id="rcode">-----</strong>
+      </div>
+      <div class="btns">
+        <button class="btn" id="shareBtn">Bagikan link</button>
+        <button class="btn" id="leaveBtn">Keluar</button>
+      </div>
+      <ul class="players" id="players"></ul>
+    </div>
+  </header>
+
+  <div class="band wrap" style="padding-top:12px">
+    <div class="gamebar">
+      <nav class="tabs" id="gameTabs">
+        <button class="tab" data-game="bingo">Bingo LDR</button>
+        <button class="tab" data-game="ttt">Mega TicTacToe</button>
+      </nav>
+      <label class="setting" id="bmodeWrap">Wheel muncul saat
+        <select id="bmode"><option value="line">Setiap garis baru</option><option value="full">B-I-N-G-O lengkap</option></select></label>
+      <label class="setting" id="tmodeWrap">Wheel muncul saat
+        <select id="tmode"><option value="small">Menang papan kecil &amp; besar</option><option value="big">Hanya menang besar</option></select></label>
+      <button class="btn" id="freeBtn">Putar wheel bebas</button>
+    </div>
+
+    <section id="waitV" class="panel1"><div class="box center">
+      <h2 id="waitTitle">Pilih game dulu</h2>
+      <p class="muted" id="waitText"></p>
+    </div></section>
+
+    <!-- BINGO -->
+    <section id="bingoV" class="panel" hidden>
+      <div class="sheet">
+        <div class="letters" id="letters"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span></div>
+        <div class="bgrid" id="bgrid"></div>
+        <p class="status" id="bstatus"></p>
+        <p class="sub" id="bsub"></p>
+      </div>
+      <div class="side">
+        <div class="box" id="bsetup">
+          <h3>Siapkan kartumu</h3>
+          <p class="muted">Kartumu rahasia, pasanganmu tidak bisa melihatnya.</p>
+          <div class="btns">
+            <button class="btn" id="bshuffle">Acak ulang</button>
+            <button class="btn" id="bfill">Isi sendiri</button>
+            <button class="btn main" id="bready">Siap!</button>
+          </div>
+        </div>
+        <div class="box" id="bover" hidden>
+          <h3 id="boverTitle">Selesai</h3>
+          <button class="btn main" id="bagain">Main lagi</button>
+        </div>
+        <div class="box">
+          <h3>Skor garis</h3>
+          <div class="score" id="bscore"></div>
+          <h3 style="margin-top:14px">Angka yang sudah disebut</h3>
+          <div class="chips" id="bhist"></div>
+        </div>
+        <details class="box">
+          <summary>Cara main Bingo</summary>
+          <ol>
+            <li>Masing-masing menyiapkan kartu 1–25 (diacak atau diisi sendiri), lalu tekan Siap.</li>
+            <li>Bergantian, ketuk satu angka di kartumu untuk "menyebutnya". Angka itu otomatis tercoret di kartu kalian berdua.</li>
+            <li>Posisi angka di kartu kalian berbeda, jadi pilih angka yang menguntungkan kartumu sendiri.</li>
+            <li>Setiap garis lurus (mendatar, menurun, atau diagonal) menyalakan satu huruf. Siapa yang dapat garis memutar wheel untuk pasangannya.</li>
+            <li>Yang pertama melengkapi B-I-N-G-O menang.</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- TTT -->
+    <section id="tttV" class="panel" hidden>
+      <div class="sheet">
+        <div class="mega" id="mega"></div>
+        <p class="status" id="tstatus"></p>
+        <p class="sub" id="tlast"></p>
+      </div>
+      <div class="side">
+        <div class="box">
+          <div class="btns">
+            <button class="btn" id="tundo">Batalkan langkahku</button>
+            <button class="btn" id="tnew">Main baru</button>
+          </div>
+          <p class="muted" style="margin-bottom:0">Langkah hanya bisa dibatalkan sebelum pasanganmu jalan.</p>
+        </div>
+        <details class="box" open>
+          <summary>Cara main Mega TicTacToe</summary>
+          <ol>
+            <li><b id="nx">Host</b> jadi X dan jalan duluan, <b id="no">Pasangan</b> jadi O.</li>
+            <li>Kotak kecil yang kamu isi menentukan papan tempat lawan main berikutnya (papan bersinar oranye).</li>
+            <li>Kalau papan itu sudah selesai, lawan bebas memilih papan mana saja.</li>
+            <li>Menang di papan kecil = papan itu milikmu. Tiga papan sejajar = menang besar.</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <details class="box cards" id="cardsBox">
+      <summary>Kartu Truth or Dare (<span id="cardCount">80</span> kartu)</summary>
+      <p class="muted">Tambahan kalian tersimpan di room ini dan ikut diacak bersama kartu bawaan. Tulis <b>[nama pasangan]</b> untuk menyebut nama orang yang kena wheel.</p>
+      <form class="form" id="cform">
+        <label>Kategori<select id="ccat"></select></label>
+        <label>Isi kartu<textarea id="ctext" maxlength="240" placeholder="Contoh: Ceritakan momen paling bikin kangen minggu ini."></textarea></label>
+        <button class="btn main" type="submit">Tambah kartu</button>
+      </form>
+      <ul class="clist" id="clist"></ul>
+    </details>
+  </div>
+</div>
+
+<!-- ============ WHEEL ============ -->
+<div class="ov" id="ov" hidden>
+  <div class="dlg" role="dialog" aria-modal="true" aria-labelledby="whead">
+    <h2 id="whead">BINGO!</h2>
+    <p class="why" id="wwhy"></p>
+    <div class="wheelbox"><div class="pin"></div><canvas id="wheel" width="340" height="340"></canvas></div>
+    <button class="btn main big" id="wspin">Putar!</button>
+    <p class="muted" id="wwait" hidden></p>
+    <div class="res" id="wres" hidden>
+      <span class="tag" id="wtag"></span>
+      <p id="wtext"></p>
+      <div class="btns"><button class="btn" id="wreroll">Ganti kartu</button><button class="btn main" id="wdone">Selesai</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

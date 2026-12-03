@@ -1,0 +1,13 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        ".read": "$code.length === 5",
+        ".write": "$code.length === 5",
+        ".validate": "newData.val() === null || newData.hasChildren(['players', 'created'])"
+      }
+    }
+  }
+}
